@@ -21,8 +21,14 @@ export class ProductPage {
         this.searchInput = page.locator('input[aria-label="Tìm tên hàng, mã sản phẩm..."]');
         this.nameInput = page.locator('input[name="name"]');
         this.stockInput = page.locator('input[name="stock"][type="number"]');
-        this.costInput = page.locator('input[name="cost"][type="number"]');
-        this.priceInput = page.locator('input[name="price"][type="number"]');
+        // Demo: anchor at the product name, ascend to the nearest shared container,
+        // then find the target field without depending on wrapper depth or dynamic IDs.
+        this.costInput = this.nameInput.locator(
+            'xpath=ancestor::*[.//input[@name="cost" and @type="number"]][1]//input[@name="cost" and @type="number"]',
+        );
+        this.priceInput = this.nameInput.locator(
+            'xpath=ancestor::*[.//input[@name="price" and @type="number"]][1]//input[@name="price" and @type="number"]',
+        );
         this.saveButton = page.locator('button[type="submit"]')
             .and(page.getByRole('button', { name: 'Lưu thông tin', exact: true }));
         this.cancelDeleteButton = page.getByRole('button', { name: 'Hủy', exact: true });
