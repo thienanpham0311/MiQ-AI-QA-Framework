@@ -1,10 +1,15 @@
-import { test, expect } from '../fixtures/base-fixture';
+import { test, expect } from '@playwright/test';
+import { ConfigReader } from '../config/ConfigReader';
 import { Account } from '../config/Account';
 import { productData } from '../config/TestData';
 import { LoginFlow } from '../flows/LoginFlow';
 import { LoginPage } from '../pages/LoginPage';
 import { OverviewHomePage } from '../pages/OverviewHomePage';
 import { ProductPage } from '../pages/ProductPage';
+
+test.beforeEach(async ({ page }) => {
+    await page.goto(ConfigReader.baseUrl);
+});
 
 // Fixture setup for TC-PL-03: recreate the disposable product QA-PL-FIND-01
 // (removed during manual cleanup on 2026-12-21) so the saved search case has

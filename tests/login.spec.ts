@@ -1,9 +1,14 @@
-import { test, expect } from '../fixtures/base-fixture';
+import { test, expect } from '@playwright/test';
+import { ConfigReader } from '../config/ConfigReader';
 import { Account } from '../config/Account';
 import { loginData } from '../config/TestData';
 import { LoginFlow } from '../flows/LoginFlow';
 import { LoginPage } from '../pages/LoginPage';
 import { OverviewHomePage } from '../pages/OverviewHomePage';
+
+test.beforeEach(async ({ page }) => {
+    await page.goto(ConfigReader.baseUrl);
+});
 
 test.describe.configure({ retries: 2 });
 

@@ -1,9 +1,14 @@
-import { test, expect } from '../fixtures/base-fixture';
+import { test, expect } from '@playwright/test';
+import { ConfigReader } from '../config/ConfigReader';
 import { Account } from '../config/Account';
 import { LoginFlow } from '../flows/LoginFlow';
 import { LoginPage } from '../pages/LoginPage';
 import { OverviewHomePage } from '../pages/OverviewHomePage';
 import { ProductPage } from '../pages/ProductPage';
+
+test.beforeEach(async ({ page }) => {
+    await page.goto(ConfigReader.baseUrl);
+});
 
 // TC-PL-03: Locate a known product using its complete name.
 // Preconditions: Authenticated admin on Danh sách hàng hóa with an empty search.

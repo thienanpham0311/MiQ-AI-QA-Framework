@@ -1,10 +1,15 @@
-import { test, expect } from '../fixtures/base-fixture';
+import { test, expect } from '@playwright/test';
+import { ConfigReader } from '../config/ConfigReader';
 import { Account } from '../config/Account';
 import { productData } from '../config/TestData';
 import { LoginFlow } from '../flows/LoginFlow';
 import { LoginPage } from '../pages/LoginPage';
 import { OverviewHomePage } from '../pages/OverviewHomePage';
 import { ProductPage } from '../pages/ProductPage';
+
+test.beforeEach(async ({ page }) => {
+    await page.goto(ConfigReader.baseUrl);
+});
 
 test('Admin can edit and restore product prices', async ({ page }) => {
     test.setTimeout(90_000);

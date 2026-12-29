@@ -21,8 +21,6 @@ export class ProductPage {
         this.searchInput = page.locator('input[aria-label="Tìm tên hàng, mã sản phẩm..."]');
         this.nameInput = page.locator('input[name="name"]');
         this.stockInput = page.locator('input[name="stock"][type="number"]');
-        // Demo: anchor at the product name, ascend to the nearest shared container,
-        // then find the target field without depending on wrapper depth or dynamic IDs.
         this.costInput = this.nameInput.locator(
             'xpath=ancestor::*[.//input[@name="cost" and @type="number"]][1]//input[@name="cost" and @type="number"]',
         );
